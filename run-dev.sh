@@ -1,12 +1,13 @@
 #!/bin/bash
-
-set -x
-
+# Entra al contenedor de desarrollo de Mr Beat (bash interactivo).
+# Dentro: python main.py
+set -e
 xhost +local:docker
 
 USER_UID=$(id -u)
 
-docker run -d -e DISPLAY=$DISPLAY \
+docker run -it --rm \
+    -e DISPLAY=$DISPLAY \
     -v /tmp/.X11-unix:/tmp/.X11-unix \
     -v=/run/user/${USER_UID}/pulse:/run/user/1000/pulse \
     -v $(pwd):/app/workspace \
